@@ -21,7 +21,7 @@ rebuild() {
     sudo nixos-rebuild switch "$@"
   fi
 }
-delold() {
+rmgen() {
   local profile="/nix/var/nix/profiles/system"
   local gens
   gens=$(sudo nix-env -p "$profile" --list-generations | awk '{print $1}' | head -n 10 | tr '\n' ' ')

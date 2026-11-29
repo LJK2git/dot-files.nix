@@ -64,7 +64,14 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
   
-  # WindowManager stuff
+  # Make certain root commands not require root
+  security.sudo.extraRules = [{
+  users = [ "zuups" ];
+  commands = [{
+    command = "/run/current-system/sw/bin/nix-env -p /nix/var/nix/profiles/system --list-generations";
+    options = [ "NOPASSWD" ];
+    }];
+  }];
 
   # Services
   programs.hyprland.enable = true;
