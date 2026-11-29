@@ -119,6 +119,7 @@
 	nerd-fonts.symbols-only
 	vim
 	neovim
+	vimPlugins.LazyVim
 	git
 	magic-wormhole
 	fastfetch
