@@ -33,7 +33,7 @@
 	    	    "percent": {"type": 1}
         },
         {
-             "key": "{#35}├─ {#33}󰜗 nix-gen",
+             "key": "{#35}├─ {#33}󰜗 nix-gen", 
              "type": "command",
              "text": "sudo -n nix-env -p /nix/var/nix/profiles/system --list-generations | wc -l"
         },
