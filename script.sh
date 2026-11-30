@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# Source of truth:
+#   repo   : https://github.com/LJK2git/dot-files.nix.git
+#   local  : $HOME/config (this folder, a git checkout of the repo)
+#   skills : $HOME/.config/opencode/skills
+# This script copies the real config files from their live locations into
+# this repo, then commits and pushes them.
 set -euo pipefail
 
 REPO="$HOME/config"
@@ -17,6 +23,7 @@ SOURCES=(
   "$HOME/.config/hyprlauncher"
   "$HOME/.config/nvim"
   "$HOME/.config/fastfetch"
+  "$HOME/.config/opencode/skills"
   "$HOME/.bashrc"
 )
 
