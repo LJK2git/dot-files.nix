@@ -139,6 +139,7 @@
 	kdePackages.isoimagewriter
 	magic-wormhole	
 	unstable.iloader
+ 	unstable.opencode-desktop 
   	nixsearch
 	github-cli
   	zip
