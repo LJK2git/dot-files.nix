@@ -1,0 +1,87 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  DUNST THEME — Dark Blue
+#  Palette shared with Waybar, Hyprland borders and Kitty:
+#    surface      #1b2130   on_surface   #e4e8f5
+#    container    #2b3348   variant      #a9b2cc
+#    frame        #333c54   primary      #7ba4f0
+#    secondary    #93b8d6   error        #ff7a8a
+# ═══════════════════════════════════════════════════════════════════════════
+
+[global]
+    ### Geometry ###
+    width                = (320, 420)
+    origin               = top-right
+    offset               = (14, 42)
+    gap_size             = 6
+    padding              = 12
+    horizontal_padding   = 16
+    text_icon_padding    = 12
+    frame_width          = 2
+    corner_radius        = 10
+    notification_limit   = 5
+    monitor              = 0
+    follow               = none
+
+    ### Look ###
+    font                 = JetBrainsMono Nerd Font 11
+    markup               = full
+    format               = "<b>%s</b>\n%b"
+    alignment            = left
+    vertical_alignment   = center
+    word_wrap            = true
+    ignore_newline       = false
+    ellipsize            = middle
+    show_age_threshold   = 60
+    show_indicators      = true
+    stack_duplicates     = true
+    hide_duplicate_count = false
+    separator_height     = 1
+    separator_color      = frame
+
+    ### Icons ###
+    enable_recursive_icon_lookup = true
+    icon_theme                    = hicolor
+    min_icon_size                 = 32
+    max_icon_size                 = 44
+    icon_position                 = left
+    icon_corner_radius            = 6
+
+    ### Progress bar ###
+    progress_bar                      = true
+    progress_bar_height               = 6
+    progress_bar_frame_width          = 1
+    progress_bar_corner_radius        = 3
+    progress_bar_horizontal_alignment = center
+
+    ### Behaviour ###
+    history_length       = 20
+    idle_threshold       = 120
+    sticky_history       = true
+    layer                = overlay
+    mouse_left_click     = close_current
+    mouse_middle_click   = do_action, close_current
+    mouse_right_click    = close_all
+
+
+[urgency_low]
+    background  = "#1b2130eb"
+    foreground  = "#a9b2cc"
+    frame_color = "#2b3348"
+    highlight   = "#93b8d6"
+    timeout     = 6
+
+
+[urgency_normal]
+    background  = "#1b2130f2"
+    foreground  = "#e4e8f5"
+    frame_color = "#333c54"
+    highlight   = "#7ba4f0"
+    timeout     = 10
+
+
+[urgency_critical]
+    background  = "#2a1f2bf2"
+    foreground  = "#ffffff"
+    frame_color = "#ff7a8a"
+    highlight   = "#ff7a8a"
+    timeout     = 0

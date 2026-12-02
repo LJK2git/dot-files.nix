@@ -21,6 +21,7 @@ SOURCES=(
   "$HOME/.config/waybar"
   "$HOME/.config/kitty"
   "$HOME/.config/hyprlauncher"
+  "$HOME/.config/dunst"
   "$HOME/.config/nvim"
   "$HOME/.config/fastfetch"
   "$HOME/.config/opencode/skills"
