@@ -100,7 +100,7 @@
   # Background for ly
   services.displayManager.ly.settings = {
     animation = "dur_file";
-    dur_file_path = "/etc/ly/blackhole-smooth-240x67.dur";
+    dur_file_path = "/etc/ly/background/earth-smooth-240x67.dur";
     full_color = true;
   };
 
