@@ -12,6 +12,7 @@ REPO="$HOME/config"
 # real locations to back up
 SOURCES=(
   /etc/nixos
+  /etc/ly
   /etc/tlp.conf
   "$HOME/.config/hypr"
   "$HOME/.config/wallpapers"
