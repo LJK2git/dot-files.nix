@@ -11,10 +11,7 @@ REPO="$HOME/config"
 
 # real locations to back up
 SOURCES=(
-  /etc/nixos/flake.nix
-  /etc/nixos/flake.lock
-  /etc/nixos/configuration.nix
-  /etc/nixos/hardware-configuration.nix
+  /etc/nixos
   /etc/tlp.conf
   "$HOME/.config/hypr"
   "$HOME/.config/wallpapers"
@@ -45,7 +42,10 @@ trap restore_links EXIT
 for src in "${SOURCES[@]}"; do
   src="${src%/}"
   name=$(basename "$src")
-  [ -e "$src" ] || { echo "skipping missing: $src"; continue; }
+  [ -e "$src" ] || {
+    echo "skipping missing: $src"
+    continue
+  }
 
   # remove old symlink or stale copy so we never write through a link
   rm -rf "./$name"
