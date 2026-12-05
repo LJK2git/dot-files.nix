@@ -92,18 +92,9 @@
       TLP_DEFAULT_MODE = "SAV";
     };
   };
-  # Login Screen with greetd
-  services.greetd = {
-    enable = true;
-    settings = {
-      default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --cmd start-hyprland";
-        user = "greeter";
-      };
-    };
-  };
-
-
+  # Login Screen with ly
+  services.displayManager.ly.enable = true;
+  services.displayManager.ly.package = unstable.ly;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -117,7 +108,7 @@
 	wl-clipboard
 	hyprlauncher
 	dunst
-	greetd
+	unstable.ly
 	brightnessctl
 	libnotify
 	tlp
