@@ -1,0 +1,367 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   NEMO THEME — Dark Blue
+   Matches ~/.config/waybar/style.css, ~/.config/hypr/hyprland.lua,
+   ~/.config/dunst/dunstrc and ~/.config/kitty/kitty.conf.
+
+   Nemo is a GTK3 app, so this file is pulled in by
+   ~/.config/gtk-3.0/gtk.css:
+
+       @import url("../nemo/nemo.css");
+
+   Every selector is scoped to .nemo-window so other GTK apps stay untouched.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PALETTE (same values as Waybar / Hyprland / Dunst)
+   ───────────────────────────────────────────────────────────────────────────── */
+@define-color nemo_surface                   #1b2130;
+@define-color nemo_surface_dark              #161b27;
+@define-color nemo_surface_container         #232a3d;
+@define-color nemo_surface_container_high    #2b3348;
+@define-color nemo_surface_container_highest #333c54;
+@define-color nemo_on_surface                #e4e8f5;
+@define-color nemo_on_surface_variant        #a9b2cc;
+@define-color nemo_outline_variant           #4b5573;
+@define-color nemo_primary                   #7ba4f0;
+@define-color nemo_primary_container         #2c3c5e;
+@define-color nemo_on_primary_container      #d6e2ff;
+@define-color nemo_secondary                 #93b8d6;
+@define-color nemo_secondary_container       #2e4258;
+@define-color nemo_tertiary                  #7dc9ab;
+@define-color nemo_error                     #ff7a8a;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   WINDOW
+   ───────────────────────────────────────────────────────────────────────────── */
+.nemo-window,
+.nemo-window.background,
+.nemo-window .nemo-window-pane {
+    background-color: @nemo_surface;
+    color: @nemo_on_surface;
+}
+
+.nemo-window headerbar,
+.nemo-window .titlebar {
+    background-color: @nemo_surface_container;
+    background-image: none;
+    color: @nemo_on_surface;
+    border: none;
+    box-shadow: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   MENUBAR & TOOLBAR
+   ───────────────────────────────────────────────────────────────────────────── */
+.nemo-window menubar,
+.nemo-window .menubar {
+    background-color: @nemo_surface_container;
+    background-image: none;
+    color: @nemo_on_surface;
+    border: none;
+    box-shadow: none;
+}
+
+.nemo-window menubar > menuitem {
+    color: @nemo_on_surface_variant;
+    border-radius: 5px;
+    padding: 3px 8px;
+}
+
+.nemo-window menubar > menuitem:hover {
+    background-color: @nemo_surface_container_high;
+    color: @nemo_on_surface;
+}
+
+.nemo-window toolbar,
+.nemo-window .toolbar,
+.nemo-window .primary-toolbar {
+    background-color: @nemo_surface_container;
+    background-image: none;
+    color: @nemo_on_surface;
+    border: none;
+    border-bottom: 1px solid @nemo_surface_container_high;
+    box-shadow: none;
+    padding: 4px 6px;
+}
+
+.nemo-window toolbar button,
+.nemo-window .primary-toolbar button {
+    background-image: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    box-shadow: none;
+    color: @nemo_on_surface_variant;
+    padding: 4px;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nemo-window toolbar button:hover,
+.nemo-window .primary-toolbar button:hover {
+    background-color: @nemo_surface_container_high;
+    color: @nemo_on_surface;
+}
+
+.nemo-window toolbar button:checked,
+.nemo-window toolbar button:active,
+.nemo-window .primary-toolbar button:checked,
+.nemo-window .primary-toolbar button:active {
+    background-color: @nemo_primary_container;
+    color: @nemo_on_primary_container;
+}
+
+.nemo-window toolbar button:disabled,
+.nemo-window .primary-toolbar button:disabled {
+    color: @nemo_outline_variant;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PATH BAR (breadcrumbs)
+   ───────────────────────────────────────────────────────────────────────────── */
+.nemo-window .path-bar {
+    background-color: transparent;
+}
+
+.nemo-window .path-bar button {
+    background-image: none;
+    background-color: @nemo_surface_container;
+    border: 1px solid @nemo_surface_container_high;
+    border-radius: 6px;
+    box-shadow: none;
+    color: @nemo_on_surface_variant;
+    padding: 4px 9px;
+    min-height: 22px;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.nemo-window .path-bar button:hover {
+    background-color: @nemo_surface_container_high;
+    border-color: @nemo_outline_variant;
+    color: @nemo_on_surface;
+}
+
+.nemo-window .path-bar button:checked,
+.nemo-window .path-bar button:active {
+    background-color: @nemo_primary_container;
+    border-color: @nemo_primary;
+    color: @nemo_on_primary_container;
+}
+
+.nemo-window .path-bar .slider-button {
+    background-color: transparent;
+    border-color: transparent;
+    color: @nemo_on_surface_variant;
+}
+
+.nemo-window .path-bar .slider-button:hover {
+    background-color: @nemo_surface_container_high;
+    color: @nemo_on_surface;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SIDEBAR (Places)
+   ───────────────────────────────────────────────────────────────────────────── */
+.nemo-window .sidebar,
+.nemo-window .sidebar .view,
+.nemo-window .nemo-places-sidebar,
+.nemo-window .places-treeview {
+    background-color: @nemo_surface_dark;
+    color: @nemo_on_surface_variant;
+}
+
+.nemo-window .sidebar {
+    border-right: 1px solid @nemo_surface_container;
+}
+
+.nemo-window .places-treeview {
+    padding: 6px 4px;
+    -NemoPlacesTreeView-disk-full-bg-color: @nemo_surface_container_highest;
+    -NemoPlacesTreeView-disk-full-fg-color: @nemo_primary;
+    -NemoPlacesTreeView-disk-full-bar-width: 2px;
+    -NemoPlacesTreeView-disk-full-bar-radius: 2px;
+    -NemoPlacesTreeView-disk-full-bottom-padding: 1px;
+    -NemoPlacesTreeView-disk-full-max-length: 70px;
+}
+
+.nemo-window .places-treeview:hover,
+.nemo-window .places-treeview .view.cell:hover,
+.nemo-window .places-treeview iconview.cell:hover {
+    background-color: @nemo_surface_container;
+    color: @nemo_on_surface;
+}
+
+.nemo-window .places-treeview:selected,
+.nemo-window .places-treeview:selected:focus,
+.nemo-window .places-treeview.view:selected,
+.nemo-window .places-treeview.view:selected:focus,
+.nemo-window .places-treeview row:selected,
+.nemo-window .places-treeview treeview.view.cell:selected,
+.nemo-window .places-treeview .view.cell:selected,
+.nemo-window .places-treeview cell:selected,
+.nemo-window .places-treeview iconview.cell:selected {
+    background-color: @nemo_primary_container;
+    background-image: none;
+    color: @nemo_on_primary_container;
+}
+
+.nemo-window .sidebar separator {
+    background-color: @nemo_surface_container;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CONTENT VIEW (icons / list / tree)
+   ───────────────────────────────────────────────────────────────────────────── */
+.nemo-window .view,
+.nemo-window iconview,
+.nemo-window treeview.view,
+.nemo-window scrolledwindow,
+.nemo-window viewport {
+    background-color: @nemo_surface;
+    color: @nemo_on_surface;
+}
+
+.nemo-window .nemo-canvas-item {
+    border-radius: 6px;
+    color: @nemo_on_surface;
+    transition: background-color 120ms ease;
+}
+
+.nemo-window .nemo-canvas-item:hover {
+    background-color: alpha(@nemo_primary, 0.12);
+}
+
+.nemo-window .nemo-canvas-item:selected {
+    background-color: @nemo_primary_container;
+    color: @nemo_on_primary_container;
+}
+
+.nemo-window treeview.view:selected,
+.nemo-window treeview.view:selected:focus {
+    background-color: @nemo_primary_container;
+    color: @nemo_on_primary_container;
+}
+
+.nemo-window treeview.view:hover {
+    background-color: @nemo_surface_container;
+}
+
+.nemo-window .nemo-cluebar-label {
+    color: @nemo_on_surface_variant;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ENTRIES (location bar, rename, search)
+   ───────────────────────────────────────────────────────────────────────────── */
+.nemo-window entry {
+    background-color: @nemo_surface_dark;
+    background-image: none;
+    color: @nemo_on_surface;
+    border: 1px solid @nemo_outline_variant;
+    border-radius: 6px;
+    box-shadow: none;
+    padding: 4px 8px;
+    caret-color: @nemo_primary;
+}
+
+.nemo-window entry:focus {
+    border-color: @nemo_primary;
+    box-shadow: 0 0 0 1px alpha(@nemo_primary, 0.35);
+}
+
+.nemo-window entry selection {
+    background-color: @nemo_primary_container;
+    color: @nemo_on_primary_container;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TABS
+   ───────────────────────────────────────────────────────────────────────────── */
+.nemo-window notebook {
+    background-color: @nemo_surface;
+    border: none;
+}
+
+.nemo-window notebook tab {
+    background-color: @nemo_surface_container;
+    color: @nemo_on_surface_variant;
+    border: none;
+    padding: 5px 10px;
+}
+
+.nemo-window notebook tab:hover {
+    background-color: @nemo_surface_container_high;
+    color: @nemo_on_surface;
+}
+
+.nemo-window notebook tab:checked {
+    background-color: @nemo_surface;
+    color: @nemo_primary;
+    box-shadow: inset 0 -2px @nemo_primary;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   STATUS BAR
+   ───────────────────────────────────────────────────────────────────────────── */
+.nemo-window statusbar,
+.nemo-window .statusbar {
+    background-color: @nemo_surface_container;
+    background-image: none;
+    color: @nemo_on_surface_variant;
+    border: none;
+    border-top: 1px solid @nemo_surface_container_high;
+    box-shadow: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SCROLLBARS
+   ───────────────────────────────────────────────────────────────────────────── */
+.nemo-window scrollbar {
+    background-color: transparent;
+    border: none;
+}
+
+.nemo-window scrollbar slider {
+    background-color: @nemo_surface_container_highest;
+    border: none;
+    border-radius: 999px;
+    min-width: 6px;
+    min-height: 6px;
+    margin: 2px;
+}
+
+.nemo-window scrollbar slider:hover {
+    background-color: @nemo_primary;
+}
+
+.nemo-window scrollbar slider:active {
+    background-color: @nemo_secondary;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   MISC
+   ───────────────────────────────────────────────────────────────────────────── */
+.nemo-window separator {
+    background-color: @nemo_surface_container_high;
+}
+
+.nemo-window frame {
+    border: none;
+    box-shadow: none;
+}
+
+.nemo-window tooltip {
+    background-color: @nemo_surface_container;
+    color: @nemo_on_surface;
+    border: 1px solid @nemo_outline_variant;
+    border-radius: 6px;
+}
+
+.nemo-window progressbar trough {
+    background-color: @nemo_surface_container_highest;
+    border-radius: 999px;
+}
+
+.nemo-window progressbar progress {
+    background-color: @nemo_primary;
+    border-radius: 999px;
+}

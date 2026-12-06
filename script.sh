@@ -21,6 +21,8 @@ SOURCES=(
   "$HOME/.config/hyprlauncher"
   "$HOME/.config/dunst"
   "$HOME/.config/nvim"
+  "$HOME/.config/nemo"
+  "$HOME/.config/gtk-3.0"
   "$HOME/.config/fastfetch"
   "$HOME/.config/opencode/skills"
   "$HOME/.bashrc"
