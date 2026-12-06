@@ -121,6 +121,7 @@
 	libnotify
 	tlp
 	nemo
+	papirus-icon-theme
 	nerd-fonts.jetbrains-mono
 	nerd-fonts.symbols-only
 	vim
@@ -149,6 +150,51 @@
 	nerd-fonts.jetbrains-mono
 	nerd-fonts.symbols-only];
 
+  # GTK settings for all GTK3/GTK4 apps.
+  # Keeps the icon theme declarative instead of in ~/.config/gtk-*/settings.ini.
+  environment.etc."xdg/gtk-3.0/settings.ini".text = ''
+    [Settings]
+    gtk-theme-name=Adwaita
+    gtk-icon-theme-name=Papirus-Dark
+    gtk-font-name=AdwaitaMono Nerd Font Propo 11
+    gtk-cursor-theme-name=default
+    gtk-cursor-theme-size=24
+    gtk-toolbar-style=GTK_TOOLBAR_ICONS
+    gtk-toolbar-icon-size=GTK_ICON_SIZE_LARGE_TOOLBAR
+    gtk-button-images=0
+    gtk-menu-images=0
+    gtk-enable-event-sounds=1
+    gtk-enable-input-feedback-sounds=0
+    gtk-xft-antialias=1
+    gtk-xft-hinting=1
+    gtk-xft-hintstyle=hintslight
+    gtk-xft-rgba=rgb
+    gtk-application-prefer-dark-theme=1
+  '';
+
+  environment.etc."xdg/gtk-4.0/settings.ini".text = ''
+    [Settings]
+    gtk-theme-name=Adwaita
+    gtk-icon-theme-name=Papirus-Dark
+    gtk-font-name=AdwaitaMono Nerd Font Propo 11
+    gtk-cursor-theme-name=default
+    gtk-cursor-theme-size=24
+    gtk-application-prefer-dark-theme=1
+  '';
+
+  # Wayland GTK3/GTK4 take the icon theme from GSettings/dconf
+  # (org.gnome.desktop.interface.icon-theme), which overrides settings.ini.
+  # Set and lock it so the stale user value (Adwaita) can't override it.
+  programs.dconf.profiles.user.databases = [
+    {
+      settings = {
+        "org/gnome/desktop/interface" = {
+          icon-theme = "Papirus-Dark";
+        };
+      };
+      locks = [ "/org/gnome/desktop/interface/icon-theme" ];
+    }
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
