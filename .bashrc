@@ -13,14 +13,6 @@ alias network='speedtest-cli'
 alias speed='speedtest-cli'
 alias myip='curl -4 icanhazip.com'
 alias fix='sudo iw dev wlan0 set power_save off'
-rebuild() {
-  if [[ "$1" == "-f" || "$1" == "--flake" ]]; then
-    shift
-    sudo nixos-rebuild switch --flake /etc/nixos#nixos "$@"
-  else
-    sudo nixos-rebuild switch "$@"
-  fi
-}
 rmgen() {
   local profile="/nix/var/nix/profiles/system"
   local gens

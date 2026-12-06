@@ -78,6 +78,8 @@
   services.fwupd.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
   services.usbmuxd.enable = true;  
+  programs.neovim.enable = true;
+  programs.nix-ld.enable = true;
 
   # Desktop portals, handle link opening and screensharing.
   xdg.portal.enable = true;
@@ -102,6 +104,7 @@
     animation = "dur_file";
     dur_file_path = "/etc/ly/background/earth-smooth-240x67.dur";
     full_color = true;
+    session_log = ".local/state/ly-session.log"; # Without this it creates a .log file in ~/
   };
 
   # List packages installed in system profile.
@@ -126,6 +129,7 @@
 	nerd-fonts.symbols-only
 	vim
 	neovim
+	gcc
 	vimPlugins.LazyVim
 	git
 	magic-wormhole
