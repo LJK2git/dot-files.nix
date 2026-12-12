@@ -145,7 +145,6 @@
 	unstable.iloader
  	unstable.opencode-desktop 
 	wireguard-tools
-	wireguard-ui
   	nixsearch
 	github-cli
   	zip
