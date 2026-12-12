@@ -6,8 +6,8 @@
 [[ $- != *i* ]] && return
 
 alias ls='ls --color=auto'
-alias wg-up='sudo resolvconf -u; sudo wg-quick up /etc/wireguard/Leon-Archlinux.conf'
-alias wg-down='sudo wg-quick down /etc/wireguard/Leon-Archlinux.conf'
+alias wg-up='sudo resolvconf -u; sudo wg-quick up /etc/wireguard/wg0.conf'
+alias wg-down='sudo wg-quick down /etc/wireguard/wg0.conf'
 alias grep='grep --color=auto'
 alias network='speedtest-cli'
 alias speed='speedtest-cli'
