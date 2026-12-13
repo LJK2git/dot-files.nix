@@ -9,7 +9,7 @@ nix-shell -p git --run 'git clone https://github.com/LJK2git/dot-files.nix.git "
 
 ## Credits
 
-These Chrome extensions aren't installed by `install.sh`. Load them unpacked yourself from `chrome://extensions` with Developer mode turned on.
+The extensions in /installed/ aren't installed by `install.sh`. To add them unpacked them through `chrome://extensions` with Developer mode turned on.
 
 - **[Claude Switchboard](https://github.com/dotKa/claude-switchboard)**: lets you use multiple Claude accounts more easily by switching between them in the browser without having to logout and log back in.
 - **[uBlock Origin](https://github.com/gorhill/uBlock)** by gorhill: an ad blocker. No longer available on the Chrome Web Store, so it has to be added as an unpacked extension.
