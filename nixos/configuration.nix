@@ -119,7 +119,7 @@
 	wl-clipboard
 	hyprlauncher
 	dunst
-	unstable.ly
+	ly
 	brightnessctl
 	libnotify
 	tlp
@@ -142,8 +142,8 @@
 	pipewire
 	kdePackages.isoimagewriter
 	magic-wormhole	
-	unstable.iloader
- 	unstable.opencode-desktop 
+	iloader
+ 	opencode-desktop 
 	wireguard-tools
   	nixsearch
 	github-cli
