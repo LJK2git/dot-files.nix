@@ -12,3 +12,7 @@ to do this paste this into your browser
 ```bash
 chrome://extensions/
 ```
+
+I recommend to install any other extensions through the normal chrome webstore as they will be updated automatically. Some extensions that I recommend are bitwarden, dark reader, opencode, and proton vpn.
+
+
