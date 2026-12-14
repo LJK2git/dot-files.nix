@@ -147,6 +147,7 @@
  	opencode-desktop 
 	wireguard-tools
   	nixsearch
+	lapce
 	github-cli
   	zip
   ];
