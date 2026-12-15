@@ -148,6 +148,8 @@
 	wireguard-tools
   	nixsearch
 	lapce
+	claude-code 
+	bun
 	github-cli
   	zip
   ];
