@@ -145,6 +145,7 @@
 	localsend
 	iloader
  	opencode-desktop 
+	claude-code
 	wireguard-tools
   	nixsearch
 	python3
