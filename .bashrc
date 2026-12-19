@@ -31,6 +31,7 @@ gen() {
 }
 alias dotfiles='bash ~/config/script.sh'
 alias vibe='bash ~/config/installed/vibe.sh'
+alias claudex='/home/zuups/code/Claudex/claudex.sh'
 PS1='[\u@\h \W]\$ '
 
 fastfetch

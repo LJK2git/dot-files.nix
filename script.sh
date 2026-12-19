@@ -25,6 +25,7 @@ SOURCES=(
   "$HOME/.config/gtk-3.0"
   "$HOME/.config/fastfetch"
   "$HOME/.config/opencode/skills"
+  "$HOME/code/Claudex/claudex.sh"
   "$HOME/.bashrc"
 )
 
