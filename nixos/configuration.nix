@@ -143,7 +143,7 @@
 	kdePackages.isoimagewriter
 	magic-wormhole	
 	localsend
-	iloader
+	unstable.iloader
  	opencode-desktop 
 	claude-code
 	wireguard-tools
