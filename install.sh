@@ -217,6 +217,7 @@ install_user_dotfiles() {
     "wallpapers:.config/wallpapers"
     "skills:.config/opencode/skills"
     ".bashrc:.bashrc"
+    ".vimrc:.vimrc"
   )
 
   local item

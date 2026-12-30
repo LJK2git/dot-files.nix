@@ -78,7 +78,6 @@
   services.fwupd.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
   services.usbmuxd.enable = true;  # connecting phone to pc 
-  programs.neovim.enable = true;
   programs.nix-ld.enable = true;
 
   # Desktop portals, handle link opening and screensharing.
@@ -129,7 +128,6 @@
 	nerd-fonts.symbols-only
 	vim
 	gcc
-	vimPlugins.LazyVim
 	git
 	magic-wormhole
 	fastfetch
@@ -154,6 +152,7 @@
 	lapce
 	github-cli
   	zip
+	unstable.claude-code
   ];
 
   # Fonts
