@@ -21,7 +21,38 @@
         };
         nixsearch = nix-search-cli.packages.${system}.default;
       };
-      modules = [ ./configuration.nix ];
+      modules = [
+        ./configuration.nix
+
+        ({ pkgs, ... }:
+          let
+            iloaderVersion = "2.4.8";
+            iloaderSrc = pkgs.fetchurl {
+              url = "https://github.com/nab138/iloader/releases/download/v${iloaderVersion}/iloader-linux-amd64.AppImage";
+              hash = "sha256-3v2PMsB4cYkPPNB+hWW2Q04sWplSgzkJEHY7gnnYy74=";
+            };
+            iloaderExtracted = pkgs.appimageTools.extract {
+              pname = "iloader";
+              version = iloaderVersion;
+              src = iloaderSrc;
+            };
+            iloaderDesktop = pkgs.runCommand "iloader-desktop-${iloaderVersion}" { } ''
+              mkdir -p $out/share/applications $out/share/icons
+              cp ${iloaderExtracted}/usr/share/applications/iloader.desktop $out/share/applications/
+              cp -r ${iloaderExtracted}/usr/share/icons/hicolor $out/share/icons/
+            '';
+          in
+          {
+            environment.systemPackages = [
+              (pkgs.appimageTools.wrapType2 {
+                pname = "iloader";
+                version = iloaderVersion;
+                src = iloaderSrc;
+              })
+              iloaderDesktop
+            ];
+          })
+      ];
     };
   };
 }

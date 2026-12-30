@@ -77,7 +77,7 @@
   programs.hyprland.enable = true;
   services.fwupd.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
-  services.usbmuxd.enable = true;  
+  services.usbmuxd.enable = true;  # connecting phone to pc 
   programs.neovim.enable = true;
   programs.nix-ld.enable = true;
 
@@ -128,7 +128,6 @@
 	nerd-fonts.jetbrains-mono
 	nerd-fonts.symbols-only
 	vim
-	neovim
 	gcc
 	vimPlugins.LazyVim
 	git
@@ -143,7 +142,6 @@
 	kdePackages.isoimagewriter
 	magic-wormhole	
 	localsend
-	unstable.iloader
  	opencode-desktop 
 	claude-code
 	wireguard-tools
