@@ -211,7 +211,6 @@ install_user_dotfiles() {
     "kitty:.config/kitty"
     "hyprlauncher:.config/hyprlauncher"
     "dunst:.config/dunst"
-    "nvim:.config/nvim"
     "nemo:.config/nemo"
     "gtk-3.0:.config/gtk-3.0"
     "fastfetch:.config/fastfetch"
