@@ -26,7 +26,7 @@
 
         ({ pkgs, ... }:
           let
-            iloaderVersion = "2.4.8";
+            iloaderVersion = "2.4.9";
             iloaderSrc = pkgs.fetchurl {
               url = "https://github.com/nab138/iloader/releases/download/v${iloaderVersion}/iloader-linux-amd64.AppImage";
               hash = "sha256-3v2PMsB4cYkPPNB+hWW2Q04sWplSgzkJEHY7gnnYy74=";
